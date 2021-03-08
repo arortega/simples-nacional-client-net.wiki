@@ -1,17 +1,17 @@
-## Introdução
+# Introdução
 
 O GSN (Gestão do Simples Nacional) foi projetado para ser incorporado aos portais das prefeituras, potencializando assim a experiência do usuário/contribuinte que não precisa acessar outro portal para ter acesso as informações desejadas.
 
-## Requisitos
+# Requisitos
 
 Como a aplicação GSN é basicamente html/javascript/css basta que a prefeitura possua um portal web e que a mesma possa criar uma view que encapsule o GSN.
 
-## Segurança
+# Segurança
 
 Integrações entre sistemas vem se tornando cada vez mais comum e a garantia da segurança dos dados se tornou o principal desafio.
 Para isso a industria criou o protocolo OAuth que na sua versão 2 automatiza e facilita a gestão segura da integração entre sistemas.
 
-## Setup da aplicação
+# Setup da aplicação
 
 Para que o GSN seja executado pelo portal da prefeitura é necessário a criação de uma view no portal da prefeitura. Essa view deve carregar alguns scripts CSS, definir algumas variáveis de ambiente que configuram o GSN e carregar um script javascript que executa a aplicação GSN.
 
@@ -22,7 +22,7 @@ O client GSN está disponível via nuget package e deve ser adicionado ao projet
 dotnet add package ACL.SimplesNacional.Client --version 0.9.1
 ``` 
 
-### Controller
+## Controller
 
 No exemplo criamos um controller chamado SimplesNacionalController, onde o mesmo é responsável por garantir o acesso seguro das informações,  definir alguns parâmetros que serão passados para a aplicação do GSN e ao final da parametrização abrir a view da aplicação.
 
@@ -61,7 +61,29 @@ namespace DemoGSN.Web.Controllers
     }
 }
 ```
-### Rotas
+### Entendendo o código
+
+Como mencionado acima, utilizamos OAuth 2 para autenticar e autorizar aplicações a utilizar o GSN. Isso cria uma relação de confiança entre as aplicações. 
+A gestão de acesso dos usuários fica a cargo do portal da prefeitura, porém o GSN necessita saber algumas informações do usuário para que possa habilitar/desabilitar alguns recursos. 
+Basicamente o GSN precisa saber o perfil do usuário (contribuinte, fiscal, consulta, etc), seu nome e sua matricula e essas informações são definidas no sistema como **claims**. 
+Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema, esses dados são compostos do seu cpf, uma senha padrão e as claims criadas anteriormente.
+De posso de token podemos criar os parâmetros accessToken e claims que serão utilizados pela view.
+
+```csharp
+            var claims = new Dictionary<string, string>
+            {
+                { "role" , "sn-contrib" },
+                { "name" , "Usuário Demonstração" },
+                { "matricula" , "123456"},
+            };
+
+            var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "webiss5_5915", "KacU5707*k").ObterUserToken("11111111111", "senha", claims);
+
+            ViewData.Add("accessToken", token.Access);
+            ViewData.Add("claims", token.Claims);
+```
+
+## Rotas
 O GSN utiliza roteamento interno para acessar suas páginas, mas para isso ele precisa que o portal da prefeitura repasse para ele as requisições que lhe dizem respeito. Isso é feito através da criação de uma rota customizada conforme exemplo:
 
 ```csharp
@@ -76,7 +98,7 @@ O GSN utiliza roteamento interno para acessar suas páginas, mas para isso ele p
             });
 ```
 
-### View
+## View
 
 A view deve carregar o css do bootstrap, das fontes e do estilo da aplicação. Deve também criar variáveis globais acessíveis via javascript com os parâmetros criados no controller e ao final carregar o javascript da aplicação.
 
