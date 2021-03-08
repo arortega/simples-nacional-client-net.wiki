@@ -121,6 +121,16 @@ O GSN utiliza roteamento interno para acessar suas páginas, mas para isso ele p
             });
 ```
 
+### Entendendo o código
+
+No ASP.Net MVC definimos que toda requisição que entre em https://seuportal.org.br/simplesnacional seja direcionada para o controller **SimplesNacional** na action **Index**. Isso possibilita trabalhar com as rotas do GSN dentro do portal da prefeitura e cada requisição o sistema passa novamente os parâmetros/token para o GSN.
+
+```csharp
+                endpoints.MapControllerRoute(name: "simplesnacional",
+                    pattern: "SimplesNacional/{*Index}",
+                    defaults: new { controller = "SimplesNacional", action = "Index" });
+```
+
 ## View
 
 A view deve carregar o css do bootstrap, das fontes e do estilo da aplicação. Deve também criar variáveis globais acessíveis via javascript com os parâmetros criados no controller e ao final carregar o javascript da aplicação.
