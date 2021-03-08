@@ -156,3 +156,37 @@ A view deve carregar o css do bootstrap, das fontes e do estilo da aplicação. 
 
 <div id="root"></div>
 ```
+
+### Entendendo o código
+
+No head do html precisamos carregar os estilos (css) da aplicação GSN.
+
+```html
+@section head {
+    <link href="https://simplesnacional.aclti.com.br/static/css/bundle.fonts.css?versao=@(ViewData["Versao"])" rel="stylesheet" />
+    <link href="https://simplesnacional.aclti.com.br/static/css/bundle.styles.css?versao=@(ViewData["Versao"])" rel="stylesheet" />
+}
+```
+
+Depois precisamos armazenar os dados de autorização (token/claims) e definir as variáveis globais.
+
+```html
+@section scripts {
+    <script>
+        sessionStorage.setItem('authToken', '@Html.Raw(ViewData["accessToken"])');
+        sessionStorage.setItem('authClaims', '@Html.Raw(ViewData["claims"])');
+
+        window.__SN_URL_PREFIX__ = '/SimplesNacional';
+        window.__ANALISE_API_URL__ = '@ViewData["ApiAnalise"]';
+        window.__FISCALIZACAO_API_URL__ = '@ViewData["ApiFiscalizacao"]';
+        window.__DTE_API_URL__ = '@ViewData["ApiDTE"]';
+        window.__IMPORTACAO_API_URL__ = '@ViewData["ApiImportacaoGerencial"]';
+    </script>
+}
+```
+
+Por último precisamos carregar o javascript da aplicação GSN, é esse arquivo que inicia a aplicação.
+
+```html
+    <script src="https://simplesnacional.aclti.com.br/static/js/sn.bundle.js?versao=@(ViewData["Versao"])"></script>
+```
