@@ -91,6 +91,21 @@ De posse do token podemos criar os parâmetros accessToken e claims que serão u
             ViewData.Add("claims", token.Claims);
 ```
 
+Presisamos também definir os parâmetros de:
+* versão: Utilizado para auxiliar a atualização dos scripts de css/javascript;
+* ApiAnalise: URL da api de análise do GSN
+* ApiFiscalizacao: URL da api de fiscalização do GSN
+* ApiDTE: URL da api do DTE
+* ApiImportacaoGerencial: URL da api de importação gerencial
+
+```csharp
+            ViewData.Add("Versao", System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString());
+
+            ViewData.Add("ApiAnalise", "https://simplesnacional-treinamento.aclti.com.br/api/fiscalizacao");
+            ViewData.Add("ApiFiscalizacao", "https://simplesnacional-treinamento.aclti.com.br/api/fiscalizacao");
+            ViewData.Add("ApiDTE", "https://simplesnacional-treinamento.aclti.com.br/api/dte");
+            ViewData.Add("ApiImportacaoGerencial", "https://simplesnacional-treinamento.aclti.com.br/api/importacaoGerencial");
+```
 ## Rotas
 O GSN utiliza roteamento interno para acessar suas páginas, mas para isso ele precisa que o portal da prefeitura repasse para ele as requisições que lhe dizem respeito. Isso é feito através da criação de uma rota customizada conforme exemplo:
 
