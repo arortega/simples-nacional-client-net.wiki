@@ -63,11 +63,11 @@ namespace DemoGSN.Web.Controllers
 ```
 ### Entendendo o código
 
-Como mencionado acima, utilizamos OAuth 2 para autenticar e autorizar aplicações a utilizar o GSN. Isso cria uma relação de confiança entre as aplicações. 
-A gestão de acesso dos usuários fica a cargo do portal da prefeitura, porém o GSN necessita saber algumas informações do usuário para que possa habilitar/desabilitar alguns recursos. 
-Basicamente o GSN precisa saber o perfil do usuário (contribuinte, fiscal, consulta, etc), seu nome e sua matricula e essas informações são definidas no sistema como **claims**. 
-Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema, esses dados são compostos do seu cpf, uma senha padrão e as claims criadas anteriormente.
-De posso de token podemos criar os parâmetros accessToken e claims que serão utilizados pela view.
+Como mencionado acima, utilizamos OAuth 2 para autenticar e autorizar aplicações a utilizar o GSN. Isso cria uma relação de confiança entre as aplicações.
+
+A gestão de acesso dos usuários fica a cargo do portal da prefeitura, porém o GSN necessita saber algumas informações do usuário para que possa habilitar/desabilitar alguns recursos.
+
+Basicamente o GSN precisa saber o perfil do usuário (contribuinte, fiscal, consulta, etc), seu nome e sua matricula e essas informações são definidas no sistema como **claims**.
 
 ```csharp
             var claims = new Dictionary<string, string>
@@ -76,9 +76,17 @@ De posso de token podemos criar os parâmetros accessToken e claims que serão u
                 { "name" , "Usuário Demonstração" },
                 { "matricula" , "123456"},
             };
+```
 
+Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema, esses dados são compostos do seu cpf, uma senha padrão e as claims criadas anteriormente.
+
+```csharp
             var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "webiss5_5915", "KacU5707*k").ObterUserToken("11111111111", "senha", claims);
+```
 
+De posse do token podemos criar os parâmetros accessToken e claims que serão utilizados pela view.
+
+```csharp
             ViewData.Add("accessToken", token.Access);
             ViewData.Add("claims", token.Claims);
 ```
