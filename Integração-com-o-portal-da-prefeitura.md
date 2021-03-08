@@ -1,5 +1,3 @@
-# Integração com o portal da prefeitura
-
 ## Introdução
 
 O GSN (Gestão do Simples Nacional) foi projetado para ser incorporado aos portais das prefeituras, potencializando assim a experiência do usuário/contribuinte que não precisa acessar outro portal para ter acesso as informações desejadas.
