@@ -116,11 +116,11 @@ De posse do token podemos criar os parâmetros accessToken e claims que serão u
 ```
 
 Presisamos também definir os parâmetros de:
-* versão: Utilizado para auxiliar a atualização dos scripts de css/javascript;
-* ApiAnalise: URL da api de análise do GSN
-* ApiFiscalizacao: URL da api de fiscalização do GSN
-* ApiDTE: URL da api do DTE
-* ApiImportacaoGerencial: URL da api de importação gerencial
+* **versao**: Utilizado para auxiliar a atualização dos scripts de css/javascript;
+* **ApiAnalise**: URL da api de análise do GSN
+* **ApiFiscalizacao**: URL da api de fiscalização do GSN
+* **ApiDTE**: URL da api do DTE
+* **ApiImportacaoGerencial**: URL da api de importação gerencial
 
 ```csharp
             ViewData.Add("Versao", System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString());
