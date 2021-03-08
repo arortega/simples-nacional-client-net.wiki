@@ -185,8 +185,15 @@ Depois precisamos armazenar os dados de autorização (token/claims) e definir a
 }
 ```
 
-Por último precisamos carregar o javascript da aplicação GSN, é esse arquivo que inicia a aplicação.
+Na sequência precisamos carregar o javascript da aplicação GSN, é esse arquivo que inicia a aplicação.
 
 ```html
     <script src="https://simplesnacional.aclti.com.br/static/js/sn.bundle.js?versao=@(ViewData["Versao"])"></script>
 ```
+
+Algo muito importante é a criação de um elemento **div** com **id="root"**, é nesse div que a aplicação será executada.
+
+```html
+<div id="root"></div>
+```
+
