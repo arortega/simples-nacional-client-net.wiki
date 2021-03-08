@@ -197,3 +197,4 @@ Algo muito importante é a criação de um elemento **div** com **id="root"**, �
 <div id="root"></div>
 ```
 
+_As urls utilizadas nesse documento são meramente de demonstração._
