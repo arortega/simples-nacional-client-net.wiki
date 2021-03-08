@@ -61,6 +61,20 @@ namespace DemoGSN.Web.Controllers
     }
 }
 ```
+### Rotas
+O GSN utiliza roteamento interno para acessar suas páginas, mas para isso ele precisa que o portal da prefeitura repasse para ele as requisições que lhe dizem respeito. Isso é feito através da criação de uma rota customizada conforme exemplo:
+
+```csharp
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllerRoute(
+                    name: "default",
+                    pattern: "{controller=Home}/{action=Index}/{id?}");
+                endpoints.MapControllerRoute(name: "simplesnacional",
+                    pattern: "SimplesNacional/{*Index}",
+                    defaults: new { controller = "SimplesNacional", action = "Index" });
+            });
+```
 
 ### View
 
