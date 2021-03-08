@@ -14,3 +14,37 @@ Para isso a industria criou o protocolo OAuth que na sua versão 2 automatiza e 
 ## Setup da aplicação
 
 Para que o GSN seja executado pelo portal da prefeitura é necessário a criação de uma view no portal da prefeitura. Essa view deve carregar alguns scripts CSS, definir algumas variáveis de ambiente que configuram o GSN e carregar um script javascript que executa a aplicação GSN.
+
+Para auxiliar a integração criamos um exemplo em ASP.Net MVC onde basicamente são necessários três passos: 
+
+### Controller
+
+No exemplo criamos um controller chamado SimplesNacionalController, onde o mesmo é responsável por garantir o acesso seguro das informações,  definir alguns parâmetros que serão passados para a aplicação do GSN e ao final da parametrização abrir a view da aplicação.
+
+```csharp
+    public class SimplesNacionalController : Controller
+    {
+        public async Task<IActionResult> Index()
+        {
+            var claims = new Dictionary<string, string>
+            {
+                { "role" , "sn-contrib" },
+                { "name" , "Usuário Demonstração" },
+                { "matricula" , "123456"},
+            };
+
+            var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "webiss5_5915", "KacU5707*k").ObterUserToken("11111111111", "senha", claims);
+
+            ViewData.Add("accessToken", token.Access);
+            ViewData.Add("claims", token.Claims);
+            ViewData.Add("Versao", System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString());
+
+            ViewData.Add("ApiAnalise", "https://simplesnacional-treinamento.aclti.com.br/api/fiscalizacao");
+            ViewData.Add("ApiFiscalizacao", "https://simplesnacional-treinamento.aclti.com.br/api/fiscalizacao");
+            ViewData.Add("ApiDTE", "https://simplesnacional-treinamento.aclti.com.br/api/dte");
+            ViewData.Add("ApiImportacaoGerencial", "https://simplesnacional-treinamento.aclti.com.br/api/importacaoGerencial");
+
+            return View();
+        }
+    }
+```
