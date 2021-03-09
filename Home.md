@@ -35,7 +35,7 @@ Como a aplicação GSN é basicamente html/javascript/css basta que a prefeitura
 Integrações entre sistemas vem se tornando cada vez mais comum e a garantia da segurança dos dados se tornou o principal desafio.
 Para isso a industria criou o framework OAuth [RFC 6749](https://tools.ietf.org/html/rfc6749) que na sua versão 2 automatiza e facilita a gestão segura da integração entre sistemas.
 
-Após o processo de autenticação/autorização é criado um token que é transmitido ao client via JWT (Json Web Token). JWT é um padrão aberto e seguro e foi definido na [RFC 7519](https://tools.ietf.org/html/rfc7519).
+Após o processo de autenticação/autorização é criado um token que é transmitido ao client via JWT (Json Web Token). JWT é um padrão aberto e seguro para transmitir e armazenar objetos JSON entre diferentes sistemas (clientes) e foi definido na [RFC 7519](https://tools.ietf.org/html/rfc7519).
 
 # Setup da aplicação
 
