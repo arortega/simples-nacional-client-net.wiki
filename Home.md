@@ -24,25 +24,27 @@
 
 # Introdução
 
-O GSN (Gestão do Simples Nacional) foi projetado para ser incorporado aos portais das prefeituras, potencializando assim a experiência do usuário/contribuinte que não precisa acessar outro portal para ter acesso as informações desejadas.
+O GSN (Gestão do Simples Nacional) foi projetado para ser incorporado aos portais das prefeituras, potencializando, assim, a experiência dos usuários - auditores fiscais e contribuintes - que não precisarão acessar outro portal para ter acesso às informações disponíveis.
 
 # Requisitos
 
-Como a aplicação GSN é basicamente html/javascript/css basta que a prefeitura possua um portal web e que a mesma possa criar uma view que encapsule o GSN.
+Como a aplicação GSN é, basicamente, código html/javascript/css, basta que a prefeitura possua um portal web e que disponibilize uma view que encapsulará o GSN para ser apresentado aos usuários.
 
 # Segurança
 
 Integrações entre sistemas vem se tornando cada vez mais comum e a garantia da segurança dos dados se tornou o principal desafio.
-Para isso a industria criou o framework OAuth [RFC 6749](https://tools.ietf.org/html/rfc6749) que na sua versão 2 automatiza e facilita a gestão segura da integração entre sistemas.
+Para isso a indústria criou o framework OAuth [RFC 6749](https://tools.ietf.org/html/rfc6749) que na sua versão 2 automatiza e facilita a gestão segura da integração entre sistemas.
 
 Após o processo de autenticação/autorização é criado um token que é transmitido ao client via JWT (Json Web Token). JWT é um padrão aberto e seguro para transmitir e armazenar objetos JSON entre diferentes sistemas (clientes) e foi definido na [RFC 7519](https://tools.ietf.org/html/rfc7519).
 
+Ao autenticar o token, o servidor, usando seu certificado digital, estabelece um canal seguro (SSL) de comunicação com o cliente via https.
+
 # Setup da aplicação
 
-Para que o GSN seja executado pelo portal da prefeitura é necessário a criação de uma view no portal da prefeitura. Essa view deve carregar alguns scripts CSS, definir algumas variáveis de ambiente que configuram o GSN e carregar um script javascript que executa a aplicação GSN.
+Para que o GSN seja executado pelo portal da prefeitura é necessária a criação de uma view. Essa view deverá carregar alguns scripts CSS, definir algumas variáveis de ambiente que configuram o GSN e, também, carregar um javascript que executará a aplicação GSN.
 
-Para auxiliar a integração criamos um exemplo em ASP.Net MVC, como usamos integração com OAuth 2 usamos nosso client GSN que facilita a obtenção to Token de acesso. Esse Token é encapsula as informações de acesso do usuário para que os sistemas envolvidos possam compartilhar a gestão de acesso aos usuários.
-O client GSN está disponível via nuget package e deve ser adicionado ao projeto:
+Para auxiliar a integração foi criado um programa ASP.Net MVC para servir de exemplo sobre como usar a integração com OAuth 2 e demonstrar como acessar o client GSN que facilita a obtenção do token de acesso. Este token contém todas as informações de acesso do usuário para que os sistemas envolvidos possam compartilhar a gestão de acesso.
+O client GSN está disponível via nugget package e deve ser adicionado ao projeto:
 
 ```bash
 dotnet add package ACL.SimplesNacional.Client --version 0.9.1
@@ -50,7 +52,7 @@ dotnet add package ACL.SimplesNacional.Client --version 0.9.1
 
 ## Controller
 
-No exemplo criamos um controller chamado SimplesNacionalController, onde o mesmo é responsável por garantir o acesso seguro das informações,  definir alguns parâmetros que serão passados para a aplicação do GSN e ao final da parametrização abrir a view da aplicação.
+No exemplo criamos um controller chamado SimplesNacionalController, que é o responsável por garantir o acesso seguro das informações,  definir alguns parâmetros que serão passados para a aplicação do GSN e, ao final da parametrização, vai abrir a view da aplicação.
 
 ```csharp
 using System.Collections.Generic;
@@ -104,7 +106,7 @@ Basicamente o GSN precisa saber o perfil do usuário (contribuinte, fiscal, cons
             };
 ```
 
-Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema, esses dados são compostos do seu cpf, uma senha padrão e as claims criadas anteriormente.
+Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema. Esses dados são compostos pelo CPF, uma senha padrão e as claims criadas anteriormente.
 
 ```csharp
             var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "demo_client", "demoC@123#!").ObterUserToken("11111111111", "senha", claims);
@@ -117,7 +119,7 @@ De posse do token podemos criar os parâmetros accessToken e claims que serão u
             ViewData.Add("claims", token.Claims);
 ```
 
-Presisamos também definir os parâmetros de:
+Precisamos, também, definir os parâmetros de:
 * **versao**: Utilizado para auxiliar a atualização dos scripts de css/javascript;
 * **ApiAnalise**: URL da api de análise do GSN
 * **ApiFiscalizacao**: URL da api de fiscalização do GSN
@@ -133,7 +135,7 @@ Presisamos também definir os parâmetros de:
             ViewData.Add("ApiImportacaoGerencial", "https://simplesnacional-treinamento.aclti.com.br/api/importacaoGerencial");
 ```
 ## Rotas
-O GSN utiliza roteamento interno para acessar suas páginas, mas para isso ele precisa que o portal da prefeitura repasse para ele as requisições que lhe dizem respeito. Isso é feito através da criação de uma rota customizada conforme exemplo:
+O GSN utiliza roteamento interno para acessar suas páginas, mas para isso é necessário que o portal da prefeitura repasse as requisições que lhe dizem respeito. Isso é feito através da criação de uma rota customizada conforme exemplo:
 
 ```csharp
             app.UseEndpoints(endpoints =>
@@ -149,7 +151,7 @@ O GSN utiliza roteamento interno para acessar suas páginas, mas para isso ele p
 
 ### Entendendo o código
 
-No ASP.Net MVC definimos que toda requisição que entre em https://seuportal.org.br/simplesnacional seja direcionada para o controller **SimplesNacional** na action **Index**. Isso possibilita trabalhar com as rotas do GSN dentro do portal da prefeitura e cada requisição o sistema passa novamente os parâmetros/token para o GSN.
+No ASP.Net MVC definimos que toda requisição que entre em https://seuportal.org.br/simplesnacional seja direcionada para o controller **SimplesNacional** na action **Index**. Isso possibilita trabalhar com as rotas do GSN dentro do portal da prefeitura e, a cada requisição, o sistema passa novamente os parâmetros/token para o GSN.
 
 ```csharp
                 endpoints.MapControllerRoute(name: "simplesnacional",
@@ -159,7 +161,7 @@ No ASP.Net MVC definimos que toda requisição que entre em https://seuportal.or
 
 ## View
 
-A view deve carregar o css do bootstrap, das fontes e do estilo da aplicação. Deve também criar variáveis globais acessíveis via javascript com os parâmetros criados no controller e ao final carregar o javascript da aplicação.
+A view deve carregar o css do bootstrap, das fontes e do estilo da aplicação. Deve, também, criar variáveis globais acessíveis via javascript com os parâmetros criados no controller e ao final carregar o javascript da aplicação.
 
 ```html
 @section head {
@@ -217,7 +219,7 @@ Na sequência precisamos carregar o javascript da aplicação GSN, é esse arqui
     <script src="https://simplesnacional.aclti.com.br/static/js/sn.bundle.js?versao=@(ViewData["Versao"])"></script>
 ```
 
-Algo muito importante é a criação de um elemento **div** com **id="root"**, é nesse div que a aplicação será executada.
+Algo muito importante é a criação de um elemento **div** com **id="root"**. É nesse div que a aplicação será executada.
 
 ```html
 <div id="root"></div>
@@ -226,3 +228,4 @@ Algo muito importante é a criação de um elemento **div** com **id="root"**, �
 O exemplo completo está disponível [aqui](https://github.com/arortega/simples-nacional-client-net/tree/master/exemplos/DemoGSN.Web)
 
 _As urls utilizadas nesse documento são meramente de demonstração._
+
