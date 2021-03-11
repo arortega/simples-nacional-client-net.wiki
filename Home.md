@@ -71,7 +71,7 @@ namespace DemoGSN.Web.Controllers
                 { "matricula" , "123456"},
             };
 
-            var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "webiss5_5915", "KacU5707*k").ObterUserToken("11111111111", "senha", claims);
+            var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "demo_client", "demoC@123#!").ObterUserToken("11111111111", "senha", claims);
 
             ViewData.Add("accessToken", token.Access);
             ViewData.Add("claims", token.Claims);
@@ -107,7 +107,7 @@ Basicamente o GSN precisa saber o perfil do usuário (contribuinte, fiscal, cons
 Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema, esses dados são compostos do seu cpf, uma senha padrão e as claims criadas anteriormente.
 
 ```csharp
-            var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "webiss5_5915", "KacU5707*k").ObterUserToken("11111111111", "senha", claims);
+            var token = await new SimplesNacionalClient("https://auth.aclti.com.br/", "demo_client", "demoC@123#!").ObterUserToken("11111111111", "senha", claims);
 ```
 
 De posse do token podemos criar os parâmetros accessToken e claims que serão utilizados pela view.
