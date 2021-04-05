@@ -2,25 +2,25 @@
 
 Índice
 
-* [Introdução](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#introdu%C3%A7%C3%A3o)
+* [Introdução](https://github.com/arortega/simples-nacional-client-net/wiki#introdu%C3%A7%C3%A3o)
 
-* [Requisitos](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#requisitos)
+* [Requisitos](https://github.com/arortega/simples-nacional-client-net/wiki#requisitos)
 
-* [Segurança](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#seguran%C3%A7a)
+* [Segurança](https://github.com/arortega/simples-nacional-client-net/wiki#seguran%C3%A7a)
 
-* [Setup da aplicação](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#setup-da-aplica%C3%A7%C3%A3o)
+* [Setup da aplicação](https://github.com/arortega/simples-nacional-client-net/wiki#setup-da-aplica%C3%A7%C3%A3o)
 
-  - [Controller](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#controller)
+  - [Controller](https://github.com/arortega/simples-nacional-client-net/wiki#controller)
 
-    - [Entendendo o código](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#entendendo-o-c%C3%B3digo)
+    - [Entendendo o código](https://github.com/arortega/simples-nacional-client-net/wiki#entendendo-o-c%C3%B3digo)
 
-  - [Rotas](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#rotas)
+  - [Rotas](https://github.com/arortega/simples-nacional-client-net/wiki#rotas)
 
-    - [Entendendo o código](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#entendendo-o-c%C3%B3digo-1)
+    - [Entendendo o código](https://github.com/arortega/simples-nacional-client-net/wiki#entendendo-o-c%C3%B3digo-1)
 
-  - [View](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#view)
+  - [View](https://github.com/arortega/simples-nacional-client-net/wiki#view)
 
-    - [Entendendo o código](https://github.com/arortega/simples-nacional-client-net/wiki/Integra%C3%A7%C3%A3o-com-o-portal-da-prefeitura#entendendo-o-c%C3%B3digo-2)
+    - [Entendendo o código](https://github.com/arortega/simples-nacional-client-net/wiki#entendendo-o-c%C3%B3digo-2)
 
 # Introdução
 
