@@ -70,7 +70,6 @@ namespace DemoGSN.Web.Controllers
             {
                 { "role" , "sn-contrib" },
                 { "name" , "Usuário Demonstração" },
-                { "matricula" , "123456"},
                 { "cnpjs", "11111111111111"}
             };
 
@@ -103,14 +102,14 @@ Basicamente o GSN precisa saber o perfil do usuário (contribuinte, fiscal, cons
             {
                 { "role" , "sn-contrib" },
                 { "name" , "Usuário Demonstração" },
-                { "matricula" , "123456"},
+                { "cnpjs", "11111111111111"}
             };
 ```
 
 Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema. Esses dados são compostos pelo CPF, uma senha padrão e as claims criadas anteriormente.
 
 ```csharp
-            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "11111111111").ObterAcessTokenAsync();
+            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "11111111111111").ObterAcessTokenAsync();
 ```
 
 De posse do token podemos criar os parâmetros accessToken e claims que serão utilizados pela view.
