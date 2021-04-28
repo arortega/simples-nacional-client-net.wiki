@@ -71,9 +71,10 @@ namespace DemoGSN.Web.Controllers
                 { "role" , "sn-contrib" },
                 { "name" , "Usuário Demonstração" },
                 { "matricula" , "123456"},
+                { "cnpjs", "11111111111111"}
             };
 
-            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "11111111111").ObterAcessTokenAsync();
+            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "11111111111111").ObterAcessTokenAsync();
 
             ViewData.Add("accessToken", token.Access);
             ViewData.Add("claims", token.Claims);
