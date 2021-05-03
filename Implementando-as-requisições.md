@@ -1,0 +1,27 @@
+Todas as requisições as informações do GSN devem possuir um header Authorization com o respectivo token.
+
+Abaixo exemplo da requisição do token
+
+```http
+POST https://auth.aclti.com.br/connect/token HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+client_id=demo_client
+&client_secret=demoC@123#!
+&grant_type=password
+&username=32577504000165
+&password=''
+&scope=sn dec
+&role=sn-contrib
+&name=Cecília Silva
+&cnpjs=32577504000165
+```
+
+Ao requisitar o token, o mesmo é retornado em response.body.access_token, esse valor deve ser passado junto ao header Authorization.
+
+Exemplo de consulta as divergências do contribuinte:
+
+```http
+GET https://simplesnacional-treinamento.aclti.com.br/api/fiscalizacao/potenciais/enquadramentos?cnpj=32577504000165&tipo=4&status=1&divergente=true
+Authorization: Bearer {{response.body.access_token}}
+```
