@@ -17,11 +17,18 @@ client_id=demo_client
 &cnpjs=32577504000165
 ```
 
-Ao requisitar o token, o mesmo é retornado em response.body.access_token, esse valor deve ser passado junto ao header Authorization.
+Ao requisitar o token, o mesmo é retornado em response.body.access_token, esse valor deve ser passado junto ao header Authorization. Os endpoints abaixo são do ambiente de treinamento.
 
 Exemplo de consulta as divergências do contribuinte:
 
 ```http
 GET https://simplesnacional-treinamento.aclti.com.br/api/fiscalizacao/potenciais/enquadramentos?cnpj=32577504000165&tipo=4&status=1&divergente=true
+Authorization: Bearer {{response.body.access_token}}
+```
+
+Ou para buscar as mensagens não lidas do DEC para o contribuinte:
+
+```http
+GET https://decv2-treinamento.aclti.com.br/api/mensagens?naoLidas=true
 Authorization: Bearer {{response.body.access_token}}
 ```
