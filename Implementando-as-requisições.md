@@ -1,4 +1,4 @@
-Todas as requisições as informações do GSN devem possuir um header Authorization com o respectivo token.
+Todas as requisições às informações do GSN devem possuir um header Authorization com o respectivo token.
 
 Abaixo exemplo da requisição do token
 
