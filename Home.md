@@ -47,7 +47,7 @@ Para auxiliar a integração foi criado um programa ASP.Net MVC para servir de e
 O client GSN está disponível via nugget package e deve ser adicionado ao projeto:
 
 ```bash
-dotnet add package ACL.SimplesNacional.Client --version 0.9.1
+dotnet add package ACL.SimplesNacional.Client --version 0.9.8
 ``` 
 
 ## Controller
@@ -73,7 +73,7 @@ namespace DemoGSN.Web.Controllers
                 { "cnpjs", "11111111111111"}
             };
 
-            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "11111111111111").ObterAcessTokenAsync();
+            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "22222222222").ObterAcessTokenAsync();
 
             ViewData.Add("accessToken", token.Access);
             ViewData.Add("claims", token.Claims);
@@ -109,7 +109,7 @@ Basicamente o GSN precisa saber o perfil do usuário (contribuinte, fiscal, cons
 Para obter o **token** de acesso é necessário informar ao client a URL de autenticação, o id do client (identifica o sistema que está se integrando ao GSN) e sua senha. Após isso informamos ao client os dados do usuário que está acessando o sistema. Esses dados são compostos pelo CPF, uma senha padrão e as claims criadas anteriormente.
 
 ```csharp
-            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "11111111111111").ObterAcessTokenAsync();
+            var token = await new OAuthHttpHandler("demo_client", "demoC@123#!", claims, "22222222222").ObterAcessTokenAsync();
 ```
 
 De posse do token podemos criar os parâmetros accessToken e claims que serão utilizados pela view.
